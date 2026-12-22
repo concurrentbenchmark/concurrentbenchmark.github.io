@@ -1,28 +1,126 @@
-/* Use Atkinson hyperlegible as the font by default */
-
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+
+:root {
+    --bg: #faf9f6;
+    --accent-bg: #edf1f4;
+    --text: #29323b;
+    --text-light: #586574;
+    --border: #c9d1d8;
+    --accent: #284f70;
+    --accent-hover: #17364f;
+    --accent-text: #ffffff;
+    --code: #5e4968;
+    --preformatted: #29323b;
+    --marked: #e8dfb9;
+    --disabled: #e2e5e8;
+    --heading: #243e56;
+}
 
 body {
     font-family: 'Atkinson Hyperlegible', sans-serif;
+    line-height: 1.65;
+    grid-template-columns: 1fr min(52rem, 90%) 1fr;
 }
 
-h1 > a {
-    text-decoration-line: none;
-    color: var(--text);
+main {
+    min-width: 0;
 }
 
+body > header {
+    padding: 2.5rem 1rem 2rem;
+    border-top: 4px solid var(--accent);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--heading);
+    line-height: 1.25;
+}
+
+body > header h1 {
+    max-width: 24ch;
+    margin: 0 auto;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 400;
+}
+
+body > header h1:only-child {
+    margin-block-start: 0;
+}
+
+h2 {
+    margin-top: 2.25rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.65rem;
+}
+
+a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+a:focus-visible,
+.table-wrapper:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+h1 > a,
 h1 > a:visited {
-    text-decoration-line: none;
-    color: var(--text);
+    text-decoration: none;
+    color: inherit;
 }
 
-:root {
-    --accent: #FE562D;
-    --accent-bg: #FFE6DF;
+table {
+    width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
-@media (prefers-color-scheme:dark) {
+.table-wrapper {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+.table-wrapper table {
+    min-width: 40rem;
+    margin: 0;
+}
+
+th, td {
+    padding: 0.75rem;
+    vertical-align: top;
+}
+
+thead th {
+    background: var(--accent-bg);
+    color: var(--heading);
+}
+
+body > footer {
+    margin-top: 3rem;
+    color: var(--text-light);
+}
+
+@media (prefers-color-scheme: dark) {
     :root {
-        --accent-bg: #201E40;
+        --bg: #19212a;
+        --accent-bg: #232f3b;
+        --text: #e0e5e9;
+        --text-light: #aab8c5;
+        --border: #465563;
+        --accent: #a3c4df;
+        --accent-hover: #d3e6f4;
+        --accent-text: #19212a;
+        --code: #d0bada;
+        --preformatted: #e0e5e9;
+        --marked: #665a32;
+        --disabled: #35414c;
+        --heading: #d2e0eb;
     }
 }
